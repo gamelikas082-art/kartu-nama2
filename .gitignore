@@ -1,0 +1,4 @@
+APP_NAME=KartuNama
+APP_MODE=development
+DEMO_VALUE=contoh_bukan_rahasia
+.env

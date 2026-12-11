@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Kartu Nama - Tema Terang &amp; Gelap</title>
+    <style>
+        :root {
+            --bg-utama: #ffffff;
+            --bg-kartu: #f8fafc;
+            --teks-utama: #111827;
+            --teks-sekunder: #4b5563;
+            --border-warna: #e5e7eb;
+            --tombol-bg: #111827;
+            --tombol-teks: #ffffff;
+            --tombol-hover: #374151;
+            --badge-bg: #eff6ff;
+            --badge-teks: #1d4ed8;
+            --badge-border: #bfdbfe;
+        }
+
+        body.tema-gelap {
+            --bg-utama: #000000;
+            --bg-kartu: #111111;
+            --teks-utama: #f9fafb;
+            --teks-sekunder: #d1d5db;
+            --border-warna: #262626;
+            --tombol-bg: #ffffff;
+            --tombol-teks: #000000;
+            --tombol-hover: #e5e7eb;
+            --badge-bg: #1e293b;
+            --badge-teks: #93c5fd;
+            --badge-border: #334155;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px 16px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-utama);
+            color: var(--teks-utama);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .wadah {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        .kepala {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 20px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid var(--border-warna);
+        }
+
+        .identitas {
+            min-width: 0;
+        }
+
+        .identitas h1 {
+            margin: 0 0 4px;
+            font-size: 1.75rem;
+        }
+
+        .identitas p {
+            margin: 0;
+            color: var(--teks-sekunder);
+        }
+
+        .tombol-tema {
+            padding: 10px 16px;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: var(--tombol-teks);
+            background-color: var(--tombol-bg);
+            border: 1px solid var(--border-warna);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+        }
+
+        .tombol-tema:hover {
+            background-color: var(--tombol-hover);
+        }
+
+        .tombol-tema:active {
+            transform: scale(0.98);
+        }
+
+        .tombol-tema:focus-visible {
+            outline: 2px solid var(--badge-teks);
+            outline-offset: 2px;
+        }
+
+        main section {
+            margin-bottom: 28px;
+        }
+
+        main h2 {
+            margin: 0 0 12px;
+            font-size: 1.25rem;
+        }
+
+        main p {
+            margin: 0 0 12px;
+            color: var(--teks-sekunder);
+        }
+
+        .daftar-keahlian,
+        .kartu-teknologi {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .daftar-keahlian li,
+        .kartu-teknologi li {
+            padding: 4px 12px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--badge-teks);
+            background-color: var(--badge-bg);
+            border: 1px solid var(--badge-border);
+            border-radius: 9999px;
+        }
+
+        .proyek-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .kartu-proyek {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 20px;
+            background-color: var(--bg-kartu);
+            border: 1px solid var(--border-warna);
+            border-radius: 10px;
+            overflow-wrap: break-word;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .kartu-judul {
+            margin: 0 0 8px;
+            font-size: 1.0625rem;
+        }
+
+        .kartu-deskripsi {
+            margin: 0 0 16px;
+            font-size: 0.9375rem;
+            color: var(--teks-sekunder);
+            flex-grow: 1;
+        }
+
+        .kaki {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-warna);
+            font-size: 0.875rem;
+            color: var(--teks-sekunder);
+        }
+
+        .kaki p {
+            margin: 0;
+        }
+
+        @media (min-width: 640px) {
+            body {
+                padding: 32px 24px;
+            }
+
+            .proyek-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            body {
+                padding: 40px 32px;
+            }
+
+            .proyek-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wadah">
+        <header class="kepala">
+            <div class="identitas">
+                <h1>Kartu Nama Digital</h1>
+                <p>Pengembang Web Pemula &amp; Pembelajar Teknologi</p>
+            </div>
+            <button id="tombol-tema" class="tombol-tema" type="button" aria-pressed="false">
+                Ganti ke Tema Gelap
+            </button>
+        </header>
+
+        <main>
+            <section id="profil" aria-labelledby="judul-profil">
+                <h2 id="judul-profil">Profil</h2>
+                <p>Website sederhana yang bersih, responsif, dan mendukung mode tampilan terang (putih) maupun gelap (hitam).</p>
+            </section>
+
+            <section id="keahlian" aria-labelledby="judul-keahlian">
+                <h2 id="judul-keahlian">Keahlian</h2>
+                <ul class="daftar-keahlian">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>Git Dasar</li>
+                </ul>
+            </section>
+
+            <section id="proyek" aria-labelledby="judul-proyek">
+                <h2 id="judul-proyek">Proyek</h2>
+                <div class="proyek-grid">
+                    <article class="kartu-proyek">
+                        <h3 class="kartu-judul">Website Kartu Nama</h3>
+                        <p class="kartu-deskripsi">Halaman profil personal sederhana untuk menampilkan informasi diri dan keahlian.</p>
+                        <ul class="kartu-teknologi" aria-label="Teknologi yang digunakan">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                        </ul>
+                    </article>
+
+                    <article class="kartu-proyek">
+                        <h3 class="kartu-judul">Pengalih Tema Terang &amp; Gelap</h3>
+                        <p class="kartu-deskripsi">Fitur interaktif untuk mengganti palet warna halaman antara putih dan hitam secara instan.</p>
+                        <ul class="kartu-teknologi" aria-label="Teknologi yang digunakan">
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                        </ul>
+                    </article>
+
+                    <article class="kartu-proyek">
+                        <h3 class="kartu-judul">Tata Letak Responsif</h3>
+                        <p class="kartu-deskripsi">Struktur grid fleksibel yang menyesuaikan tampilan di layar mobile 320 px hingga desktop 1280 px.</p>
+                        <ul class="kartu-teknologi" aria-label="Teknologi yang digunakan">
+                            <li>HTML</li>
+                            <li>CSS Grid</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section id="kontak" aria-labelledby="judul-kontak">
+                <h2 id="judul-kontak">Kontak</h2>
+                <p>Email: email-kamu@example.com</p>
+            </section>
+        </main>
+
+        <footer class="kaki">
+            <p>&copy; 2026 Kartu Nama Digital</p>
+        </footer>
+    </div>
+
+    <script>
+        const tombolTema = document.getElementById("tombol-tema");
+        const KUNCI_TEMA = "tema-website";
+
+        function terapkanTema(gelap) {
+            document.body.classList.toggle("tema-gelap", gelap);
+            tombolTema.setAttribute("aria-pressed", String(gelap));
+            tombolTema.textContent = gelap ? "Ganti ke Tema Terang" : "Ganti ke Tema Gelap";
+        }
+
+        try {
+            const temaTersimpan = localStorage.getItem(KUNCI_TEMA);
+            if (temaTersimpan === "gelap") {
+                terapkanTema(true);
+            }
+        } catch (err) {
+            // Abaikan jika localStorage tidak tersedia pada mode file lokal
+        }
+
+        tombolTema.addEventListener("click", function () {
+            const akanGelap = !document.body.classList.contains("tema-gelap");
+            terapkanTema(akanGelap);
+
+            try {
+                localStorage.setItem(KUNCI_TEMA, akanGelap ? "gelap" : "terang");
+            } catch (err) {
+                // Abaikan jika localStorage tidak tersedia
+            }
+        });
+    </script>
+</body>
+
+</html>

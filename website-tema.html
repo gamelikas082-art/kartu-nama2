@@ -12,26 +12,9 @@
             --teks-utama: #111827;
             --teks-sekunder: #4b5563;
             --border-warna: #e5e7eb;
-            --tombol-bg: #111827;
-            --tombol-teks: #ffffff;
-            --tombol-hover: #374151;
             --badge-bg: #eff6ff;
             --badge-teks: #1d4ed8;
             --badge-border: #bfdbfe;
-        }
-
-        body.tema-gelap {
-            --bg-utama: #000000;
-            --bg-kartu: #111111;
-            --teks-utama: #f9fafb;
-            --teks-sekunder: #d1d5db;
-            --border-warna: #262626;
-            --tombol-bg: #ffffff;
-            --tombol-teks: #000000;
-            --tombol-hover: #e5e7eb;
-            --badge-bg: #1e293b;
-            --badge-teks: #93c5fd;
-            --badge-border: #334155;
         }
 
         *,
@@ -48,6 +31,11 @@
             background-color: var(--bg-utama);
             color: var(--teks-utama);
             transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        body.dark {
+            background-color: black;
+            color: white;
         }
 
         .wadah {
@@ -70,6 +58,10 @@
             min-width: 0;
         }
 
+        h3 {
+            color: black;
+        }
+
         .identitas h1 {
             margin: 0 0 4px;
             font-size: 1.75rem;
@@ -78,32 +70,6 @@
         .identitas p {
             margin: 0;
             color: var(--teks-sekunder);
-        }
-
-        .tombol-tema {
-            padding: 10px 16px;
-            font-size: 0.9375rem;
-            font-weight: 600;
-            font-family: inherit;
-            color: var(--tombol-teks);
-            background-color: var(--tombol-bg);
-            border: 1px solid var(--border-warna);
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
-        }
-
-        .tombol-tema:hover {
-            background-color: var(--tombol-hover);
-        }
-
-        .tombol-tema:active {
-            transform: scale(0.98);
-        }
-
-        .tombol-tema:focus-visible {
-            outline: 2px solid var(--badge-teks);
-            outline-offset: 2px;
         }
 
         main section {
@@ -183,6 +149,34 @@
             margin: 0;
         }
 
+        .themeToggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            background-color: var(--btn-bg);
+            border: 1px solid var(--btn-border);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+        }
+
+        .themeToggle:hover {
+            filter: brightness(0.96);
+        }
+
+        .themeToggle:active {
+            transform: scale(0.97);
+        }
+
+        .themeToggle:focus-visible {
+            outline: 2px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
         @media (min-width: 640px) {
             body {
                 padding: 32px 24px;
@@ -212,17 +206,17 @@
         <header class="kepala">
             <div class="identitas">
                 <h1>Kartu Nama Digital</h1>
-                <p>Pengembang Web Pemula &amp; Pembelajar Teknologi</p>
+                <p>Saya membuat ini dengan bantuan Agent</p>
             </div>
-            <button id="tombol-tema" class="tombol-tema" type="button" aria-pressed="false">
-                Ganti ke Tema Gelap
-            </button>
+            <button id="themeToggle">Ganti warna tema</button>
         </header>
+
 
         <main>
             <section id="profil" aria-labelledby="judul-profil">
                 <h2 id="judul-profil">Profil</h2>
-                <p>Website sederhana yang bersih, responsif, dan mendukung mode tampilan terang (putih) maupun gelap (hitam).</p>
+                <p>Website sederhana yang bersih, responsif, dan mendukung mode tampilan terang (putih) maupun gelap
+                    (hitam).</p>
             </section>
 
             <section id="keahlian" aria-labelledby="judul-keahlian">
@@ -240,7 +234,8 @@
                 <div class="proyek-grid">
                     <article class="kartu-proyek">
                         <h3 class="kartu-judul">Website Kartu Nama</h3>
-                        <p class="kartu-deskripsi">Halaman profil personal sederhana untuk menampilkan informasi diri dan keahlian.</p>
+                        <p class="kartu-deskripsi">Halaman profil personal sederhana untuk menampilkan informasi diri
+                            dan keahlian.</p>
                         <ul class="kartu-teknologi" aria-label="Teknologi yang digunakan">
                             <li>HTML</li>
                             <li>CSS</li>
@@ -249,7 +244,8 @@
 
                     <article class="kartu-proyek">
                         <h3 class="kartu-judul">Pengalih Tema Terang &amp; Gelap</h3>
-                        <p class="kartu-deskripsi">Fitur interaktif untuk mengganti palet warna halaman antara putih dan hitam secara instan.</p>
+                        <p class="kartu-deskripsi">Fitur interaktif untuk mengganti palet warna halaman antara putih dan
+                            hitam secara instan.</p>
                         <ul class="kartu-teknologi" aria-label="Teknologi yang digunakan">
                             <li>CSS</li>
                             <li>JavaScript</li>
@@ -258,7 +254,8 @@
 
                     <article class="kartu-proyek">
                         <h3 class="kartu-judul">Tata Letak Responsif</h3>
-                        <p class="kartu-deskripsi">Struktur grid fleksibel yang menyesuaikan tampilan di layar mobile 320 px hingga desktop 1280 px.</p>
+                        <p class="kartu-deskripsi">Struktur grid fleksibel yang menyesuaikan tampilan di layar mobile
+                            320 px hingga desktop 1280 px.</p>
                         <ul class="kartu-teknologi" aria-label="Teknologi yang digunakan">
                             <li>HTML</li>
                             <li>CSS Grid</li>
@@ -273,41 +270,19 @@
             </section>
         </main>
 
+        <script>
+            const button = document.getElementById("themeToggle");
+
+            button.addEventListener("click", function () {
+                document.body.classList.toggle("dark");
+            });
+        </script>
+
+
         <footer class="kaki">
             <p>&copy; 2026 Kartu Nama Digital</p>
         </footer>
     </div>
-
-    <script>
-        const tombolTema = document.getElementById("tombol-tema");
-        const KUNCI_TEMA = "tema-website";
-
-        function terapkanTema(gelap) {
-            document.body.classList.toggle("tema-gelap", gelap);
-            tombolTema.setAttribute("aria-pressed", String(gelap));
-            tombolTema.textContent = gelap ? "Ganti ke Tema Terang" : "Ganti ke Tema Gelap";
-        }
-
-        try {
-            const temaTersimpan = localStorage.getItem(KUNCI_TEMA);
-            if (temaTersimpan === "gelap") {
-                terapkanTema(true);
-            }
-        } catch (err) {
-            // Abaikan jika localStorage tidak tersedia pada mode file lokal
-        }
-
-        tombolTema.addEventListener("click", function () {
-            const akanGelap = !document.body.classList.contains("tema-gelap");
-            terapkanTema(akanGelap);
-
-            try {
-                localStorage.setItem(KUNCI_TEMA, akanGelap ? "gelap" : "terang");
-            } catch (err) {
-                // Abaikan jika localStorage tidak tersedia
-            }
-        });
-    </script>
 </body>
 
 </html>

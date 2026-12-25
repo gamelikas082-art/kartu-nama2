@@ -6,25 +6,165 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kartu Nama Digital - versi naga indosiar</title>
     <style>
+        :root {
+            --bg-utama: #ffffff;
+            --bg-kartu: #f8fafc;
+            --teks-utama: #111827;
+            --teks-sekunder: #4b5563;
+            --border-warna: #e5e7eb;
+            --badge-bg: #eff6ff;
+            --badge-teks: #1d4ed8;
+            --badge-border: #bfdbfe;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
         body.dark {
             background-color: black;
             color: white;
+        }
+
+        .kepala {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-warna);
+        }
+
+        .bio {
+            min-width: 0;
+        }
+
+        .daftar-keahlian,
+        .kartu-teknologi {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .daftar-keahlian li,
+        .kartu-teknologi li {
+            padding: 4px 12px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--badge-teks);
+            background-color: var(--badge-bg);
+            border: 1px solid var(--badge-border);
+            border-radius: 9999px;
+        }
+
+        .proyek-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .kartu-proyek {
+            display: flex;
+            flex-direction: column;
+            width: 40%;
+            padding: 20px;
+            background-color: var(--bg-kartu);
+            border: 1px solid var(--border-warna);
+            border-radius: 10px;
+            overflow-wrap: break-word;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .kartu-judul {
+            margin: 0 0 8px;
+            font-size: 1.0625rem;
+        }
+
+        .kartu-deskripsi {
+            margin: 0 0 16px;
+            font-size: 0.9375rem;
+            color: var(--teks-sekunder);
+            flex-grow: 1;
+        }
+
+        h3 {
+            color: black;
         }
     </style>
 </head>
 
 <body>
-    <header>
-        <h1>Saf</h1>
-        <p id="bio">Saya membuat ini tanpa AI.</p>
+    <header class="kepala">
+        <div class="bio">
+            <h1>Kartu Nama Digital</h1>
+            <p>Saya membuat ini tanpa bantuan Agent.</p>
+        </div>
+
+        <button id="themeToggle">Ganti warna tema</button>
     </header>
 
-    <main>
-        <h2>Tombol ganti tema ada di bawah ini!</h2>
-        <button id="themeToggle">Ganti warna tema</button>
 
-        <h2>Hubungi saya di</h2>
-        <p>NO telp: 08********</p>
+    <main>
+        <section id="profil" aria-labelledby="judul-profil">
+            <h2 id="judul-profil">Profil</h2>
+            <p>Website sederhana yang bersih, responsif, dan mendukung mode tampilan terang (putih) maupun gelap
+                (hitam).</p>
+        </section>
+
+        <section id="keahlian" aria-labelledby="judul-keahlian">
+            <h2 id="judul-keahlian">Keahlian</h2>
+            <ul class="daftar-keahlian">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Git Dasar</li>
+            </ul>
+        </section>
+
+
+        <section id="proyek" aria-labelledby="judul-proyek">
+            <h2 id="judul-proyek">Proyek</h2>
+            <div class="proyek-grid">
+                <article class="kartu-proyek">
+                    <h3 class="kartu-judul">Website Kartu Nama</h3>
+                    <p class="kartu-deskripsi">Halaman profil personal sederhana untuk menampilkan informasi diri dan
+                        keahlian.</p>
+                    <ul class="kartu-teknologi" aria-label="Teknologi yang digunakan">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                    </ul>
+                </article>
+
+                <article class="kartu-proyek">
+                    <h3 class="kartu-judul">Pengalih Tema Terang &amp; Gelap</h3>
+                    <p class="kartu-deskripsi">Fitur interaktif untuk mengganti palet warna halaman antara putih dan
+                        hitam secara instan.</p>
+                    <ul class="kartu-teknologi" aria-label="Teknologi yang digunakan">
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </article>
+
+                <article class="kartu-proyek">
+                    <h3 class="kartu-judul">Tata Letak Responsif</h3>
+                    <p class="kartu-deskripsi">Struktur grid fleksibel yang menyesuaikan tampilan di layar mobile 320 px
+                        hingga desktop 1280 px.</p>
+                    <ul class="kartu-teknologi" aria-label="Teknologi yang digunakan">
+                        <li>HTML</li>
+                        <li>CSS Grid</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section id="kontak" aria-labelledby="judul-kontak">
+            <h2 id="judul-kontak">Kontak</h2>
+            <p>Email: email-kamu@example.com</p>
+        </section>
     </main>
 
     <script>

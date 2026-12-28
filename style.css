@@ -91,11 +91,6 @@ main > ul li,
     gap: 16px;
 }
 
-.kartu-royek,
-.kartu-teknoloi {
-    display: contents;
-}
-
 .kartu-proyek {
     display: flex;
     flex-direction: column;
@@ -127,6 +122,10 @@ footer {
     border-top: 1px solid #e5e7eb;
     font-size: 0.875rem;
     color: #4b5563;
+}
+
+footer p {
+    margin: 0;
 }
 
 #kontak {
@@ -211,10 +210,6 @@ footer {
 .tombol-hubungi:focus-visible {
     outline: 2px solid #1d4ed8;
     outline-offset: 2px;
-}
-
-footer p {
-    margin: 0;
 }
 
 @media (min-width: 640px) {
